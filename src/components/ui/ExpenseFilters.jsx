@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format, startOfMonth, endOfMonth } from "date-fns";
+import { format, startOfMonth, endOfMonth, parseISO } from "date-fns";
 import { Search, CalendarIcon, ArrowUpDown, X, Calendar as CalendarMonth, Users } from "lucide-react";
 
 export default function ExpenseFilters({ 
@@ -60,7 +60,7 @@ export default function ExpenseFilters({
 
   const getSelectedMonthYear = () => {
     if (filters.dateFrom) {
-      const date = new Date(filters.dateFrom);
+      const date = parseISO(filters.dateFrom);
       return `${months[date.getMonth()].label} ${date.getFullYear()}`;
     }
     return t.select_month || 'בחר חודש';

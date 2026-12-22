@@ -16,7 +16,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 
 import { useLanguage } from '@/components/i18n/LanguageContext';
@@ -910,7 +910,7 @@ export default function Debts() {
                             : (expense.description || expense.category_name || t.shared)}
                         </div>
                         <div className="text-xs text-slate-400 mt-0.5">
-                          {expense.date ? format(new Date(expense.date), 'MMM d, yyyy') : '—'}
+                          {expense.date ? format(parseISO(expense.date), 'MMM d, yyyy') : '—'}
                           {expense.category_name && ` · ${expense.category_name}`}
                         </div>
                       </div>

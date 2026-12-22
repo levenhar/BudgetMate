@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -32,8 +33,8 @@ export default function CategoryBreakdown({ data, total, selectedMonth }) {
                 const date = new Date(parseInt(year), parseInt(month) - 1, 1);
                 const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
                 const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
-                params.set('dateFrom', monthStart.toISOString().split('T')[0]);
-                params.set('dateTo', monthEnd.toISOString().split('T')[0]);
+                params.set('dateFrom', format(monthStart, 'yyyy-MM-dd'));
+                params.set('dateTo', format(monthEnd, 'yyyy-MM-dd'));
               }
               navigate(`${createPageUrl('Expenses')}?${params.toString()}`);
             }}

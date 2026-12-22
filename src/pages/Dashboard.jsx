@@ -7,7 +7,7 @@ import { useCurrency } from '@/lib/CurrencyContext';
 import { TrendingUp, TrendingDown, Receipt, Wallet } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
-import { endOfMonth } from 'date-fns';
+import { endOfMonth, parseISO } from 'date-fns';
 
 export default function Dashboard() {
   const { t } = useLanguage();
@@ -70,7 +70,7 @@ export default function Dashboard() {
   // Current month expenses
   const now = new Date();
   const currentMonthExpenses = expenses.filter(e => {
-    const d = new Date(e.date);
+    const d = parseISO(e.date);
     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear() && !e.is_pending;
   });
   const totalThisMonth = currentMonthExpenses.reduce((sum, e) => sum + (e.amount || 0), 0);
@@ -80,8 +80,8 @@ export default function Dashboard() {
   const monthEnd = endOfMonth(now);
   const recurringMonthlyTotal = recurringExpenses.reduce((sum, recurring) => {
     if (!recurring.is_active) return sum;
-    const startDate = new Date(recurring.start_date);
-    const endDate = recurring.end_date ? new Date(recurring.end_date) : null;
+    const startDate = parseISO(recurring.start_date);
+    const endDate = recurring.end_date ? parseISO(recurring.end_date) : null;
     if (startDate > monthEnd) return sum;
     if (endDate && endDate < monthStart) return sum;
 

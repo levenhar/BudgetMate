@@ -120,8 +120,8 @@ export default function Budget() {
     recurringExpenses.forEach(recurring => {
       if (!recurring.is_active) return;
       
-      const startDate = new Date(recurring.start_date);
-      const endDate = recurring.end_date ? new Date(recurring.end_date) : null;
+      const startDate = parseISO(recurring.start_date);
+      const endDate = recurring.end_date ? parseISO(recurring.end_date) : null;
       if (startDate > monthEnd) return;
       if (endDate && endDate < monthStart) return;
       
@@ -163,8 +163,8 @@ export default function Budget() {
     recurringExpenses.forEach(recurring => {
       if (!recurring.is_active) return;
       
-      const startDate = new Date(recurring.start_date);
-      const endDate = recurring.end_date ? new Date(recurring.end_date) : null;
+      const startDate = parseISO(recurring.start_date);
+      const endDate = recurring.end_date ? parseISO(recurring.end_date) : null;
       if (startDate > monthEnd) return;
       if (endDate && endDate < monthStart) return;
       
@@ -576,8 +576,8 @@ export default function Budget() {
                         <div 
                           className="border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-slate-300 hover:shadow-sm transition-all"
                           onClick={() => {
-                            const monthStart = format(new Date(selectedMonth), 'yyyy-MM-dd');
-                            const monthEnd = format(endOfMonth(new Date(selectedMonth)), 'yyyy-MM-dd');
+                            const monthStart = format(parseISO(selectedMonth), 'yyyy-MM-dd');
+                            const monthEnd = format(endOfMonth(parseISO(selectedMonth)), 'yyyy-MM-dd');
                             navigate(createPageUrl('Expenses') + `?category=${encodeURIComponent(budget.category_name)}&dateFrom=${monthStart}&dateTo=${monthEnd}`);
                           }}
                         >
@@ -624,8 +624,8 @@ export default function Budget() {
                     <ContextMenuItem
                       onClick={(e) => {
                         e.stopPropagation();
-                        const monthStart = format(new Date(selectedMonth), 'yyyy-MM-dd');
-                        const monthEnd = format(endOfMonth(new Date(selectedMonth)), 'yyyy-MM-dd');
+                        const monthStart = format(parseISO(selectedMonth), 'yyyy-MM-dd');
+                        const monthEnd = format(endOfMonth(parseISO(selectedMonth)), 'yyyy-MM-dd');
                         navigate(createPageUrl('Expenses') + `?category=${encodeURIComponent(budget.category_name)}&dateFrom=${monthStart}&dateTo=${monthEnd}`);
                       }}
                     >

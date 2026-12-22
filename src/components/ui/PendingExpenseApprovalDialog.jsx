@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { base44 } from '@/api/base44Client';
 import { Check, X, CheckCheck, Loader2, User, Receipt, Calendar, Clock } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 import { useQueryClient, useMutation } from '@tanstack/react-query';
 import { useCurrency } from '@/lib/CurrencyContext';
@@ -390,7 +390,7 @@ export default function PendingExpenseApprovalDialog({ expense, user, open, onOp
                 <span className="text-sm text-slate-600">תאריך</span>
                 <span className="font-medium text-slate-900 flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
-                  {format(new Date(expense.date), 'dd/MM/yyyy')}
+                  {format(parseISO(expense.date), 'dd/MM/yyyy')}
                 </span>
               </div>
               <div className="border-t border-amber-200 pt-3 flex items-center justify-between">

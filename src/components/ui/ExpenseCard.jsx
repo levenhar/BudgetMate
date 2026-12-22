@@ -1,5 +1,5 @@
 import React from 'react';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { he } from 'date-fns/locale';
 import { Pencil, Trash2, CreditCard, Banknote, Building2, ArrowRightLeft, Users, Clock, Send, ChevronDown, ChevronRight, Tag, CalendarDays, FileText, Wallet, CheckCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
@@ -128,7 +128,7 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
 
         <div className="flex-1 min-w-0 overflow-hidden flex items-center justify-start px-2">
           <span className="text-xs text-slate-400 whitespace-nowrap">
-            {format(new Date(expense.date), 'd MMM', { locale: he })}
+            {format(parseISO(expense.date), 'd MMM', { locale: he })}
           </span>
         </div>
 
@@ -207,7 +207,7 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
             <div className="flex items-center gap-2">
               <CalendarDays className="h-3.5 w-3.5 text-slate-400 flex-shrink-0" />
               <span className="text-slate-500">{t.date || 'תאריך'}:</span>
-              <span className="font-medium text-slate-700">{format(new Date(expense.date), 'd MMMM yyyy', { locale: he })}</span>
+              <span className="font-medium text-slate-700">{format(parseISO(expense.date), 'd MMMM yyyy', { locale: he })}</span>
             </div>
 
             {/* Payment method */}
