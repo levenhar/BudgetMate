@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
-import { format, parseISO } from 'date-fns';
+import { format, parseISO, addMonths } from 'date-fns';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
@@ -114,7 +114,7 @@ export default function RecurringExpenses() {
     // Filter only groups with future payments (including today)
     return Object.values(groups).filter(group => {
       const futurePayments = group.expenses.filter(e => {
-        const expenseDate = new Date(e.date);
+        const expenseDate = parseISO(e.date);
         expenseDate.setHours(0, 0, 0, 0);
         return expenseDate >= now;
       });
@@ -123,7 +123,7 @@ export default function RecurringExpenses() {
       ...group,
       expenses: group.expenses.sort((a, b) => new Date(a.date) - new Date(b.date)),
       futureCount: group.expenses.filter(e => {
-        const expenseDate = new Date(e.date);
+        const expenseDate = parseISO(e.date);
         expenseDate.setHours(0, 0, 0, 0);
         return expenseDate >= now;
       }).length,
@@ -157,8 +157,7 @@ export default function RecurringExpenses() {
       const expenses = [];
 
       for (let i = 0; i < installments; i++) {
-        const installmentDate = new Date(baseData.date);
-        installmentDate.setMonth(installmentDate.getMonth() + i);
+        const installmentDate = addMonths(parseISO(baseData.date), i);
 
         const installmentDesc = baseData.description || 'רכישה';
         expenses.push({

@@ -5,7 +5,7 @@ import { LayoutDashboard, Receipt, BarChart3, Settings, Wallet, Repeat, Menu, Us
 import { Toaster } from 'sonner';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { format } from 'date-fns';
+import { format, addMonths, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 import {
   DropdownMenu,
@@ -114,8 +114,7 @@ function LayoutInner({ children, currentPageName }) {
       const installmentAmount = baseData.amount / installments;
       const expenses = [];
       for (let i = 0; i < installments; i++) {
-        const installmentDate = new Date(baseData.date);
-        installmentDate.setMonth(installmentDate.getMonth() + i);
+        const installmentDate = addMonths(parseISO(baseData.date), i);
         expenses.push({
           ...baseData,
           amount: installmentAmount,

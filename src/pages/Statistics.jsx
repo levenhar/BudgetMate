@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { format, startOfMonth, endOfMonth, subMonths, parseISO, eachMonthOfInterval } from 'date-fns';
+import { format, startOfMonth, endOfMonth, subMonths, parseISO, eachMonthOfInterval, startOfDay } from 'date-fns';
 import { Calendar, TrendingUp, TrendingDown, DollarSign, BarChart3, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -212,7 +212,7 @@ export default function Statistics() {
     const currentMonthTotal = regularCurrentMonthTotal + recurringCurrentMonthTotal;
 
     // Calculate average monthly from user creation to now (including partial months)
-    const userCreatedDate = user?.created_date ? parseISO(user.created_date) : null;
+    const userCreatedDate = user?.created_date ? startOfDay(parseISO(user.created_date)) : null;
     let avgMonthly = 0;
     if (userCreatedDate) {
       const allExpensesSinceJoin = expenses.filter(e => parseISO(e.date) >= userCreatedDate && !e.is_pending);

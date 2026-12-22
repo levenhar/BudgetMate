@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { format, startOfMonth, endOfMonth } from 'date-fns';
+import { format, startOfMonth, endOfMonth, parseISO, addMonths } from 'date-fns';
 import { Plus, Receipt, Loader2, ChevronDown, ChevronRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
@@ -209,8 +209,7 @@ export default function Expenses() {
       const expenses = [];
 
       for (let i = 0; i < installments; i++) {
-        const installmentDate = new Date(baseData.date);
-        installmentDate.setMonth(installmentDate.getMonth() + i);
+        const installmentDate = addMonths(parseISO(baseData.date), i);
 
         const installmentDesc = baseData.description || 'רכישה';
         expenses.push({
@@ -963,10 +962,10 @@ export default function Expenses() {
     if (!r.is_active) return false;
     
     // Check if recurring is active during the filtered date range
-    const startDate = new Date(r.start_date);
-    const endDate = r.end_date ? new Date(r.end_date) : null;
-    const rangeStart = filters.dateFrom ? new Date(filters.dateFrom) : null;
-    const rangeEnd = filters.dateTo ? new Date(filters.dateTo) : null;
+    const startDate = parseISO(r.start_date);
+    const endDate = r.end_date ? parseISO(r.end_date) : null;
+    const rangeStart = filters.dateFrom ? parseISO(filters.dateFrom) : null;
+    const rangeEnd = filters.dateTo ? parseISO(filters.dateTo) : null;
     
     if (rangeEnd && startDate > rangeEnd) return false;
     if (rangeStart && endDate && endDate < rangeStart) return false;
@@ -994,11 +993,11 @@ export default function Expenses() {
       .filter(e => {
         if (e.category_name !== filters.categoryName) return false;
         if (e.is_pending) return false;
-        const expenseDate = new Date(e.date);
+        const expenseDate = parseISO(e.date);
         return expenseDate <= today; // Only past and current expenses
       })
       .forEach(expense => {
-        const date = new Date(expense.date);
+        const date = parseISO(expense.date);
         const monthKey = format(date, 'yyyy-MM');
         const monthLabel = format(date, 'MM/yyyy');
         

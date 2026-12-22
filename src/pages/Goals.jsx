@@ -1,3 +1,4 @@
+import { differenceInCalendarDays, parseISO } from 'date-fns';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -181,7 +182,7 @@ export default function Goals() {
 
   const getDaysRemaining = (deadline) => {
     if (!deadline) return null;
-    return Math.ceil((new Date(deadline) - new Date()) / (1000 * 60 * 60 * 24));
+    return differenceInCalendarDays(parseISO(deadline), new Date());
   };
 
 
