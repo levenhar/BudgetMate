@@ -87,15 +87,6 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
             <span className="font-semibold text-slate-900 whitespace-nowrap">
               {currencySymbol}{expense.amount.toFixed(2)}
             </span>
-            {expense.original_currency && (
-              <>
-                <span className="text-slate-300">·</span>
-                <span className="text-slate-400 text-xs whitespace-nowrap inline-flex flex-col leading-tight">
-                  {`${CURRENCY_SYMBOLS[expense.original_currency] || ''}${expense.original_amount?.toFixed(2) ?? ''} ${expense.original_currency}`}
-                  <span className="text-[10px]">{CURRENCY_NAMES_HE[expense.original_currency]}</span>
-                </span>
-              </>
-            )}
             {expense.is_shared && (
               <>
                 <span className="text-slate-300">|</span>
