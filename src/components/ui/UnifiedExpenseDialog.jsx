@@ -14,7 +14,7 @@ import { CalendarIcon, Plus, Loader2, Users, X, Star } from "lucide-react";
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
 import { useLanguage } from '@/components/i18n/LanguageContext';
-import { useCurrency, SUPPORTED_CURRENCIES, formatRate } from '@/lib/CurrencyContext';
+import { useCurrency, SUPPORTED_CURRENCIES, CURRENCY_SYMBOLS, CURRENCY_NAMES_HE, formatRate } from '@/lib/CurrencyContext';
 import { fetchExchangeRate } from '@/api/exchangeRate';
 
 
@@ -621,11 +621,14 @@ export default function UnifiedExpenseDialog({
                   onValueChange={(v) => expenseRate.selectCurrency(v, currencyCode, t.currency_rate_error)}
                 >
                   <SelectTrigger className="w-20 h-14 text-xs">
-                    <SelectValue />
+                    <SelectValue>{expenseRate.selectedCurrency}</SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {SUPPORTED_CURRENCIES.map(c => (
-                      <SelectItem key={c} value={c}>{c}</SelectItem>
+                      <SelectItem key={c} value={c}>
+                        <span>{CURRENCY_SYMBOLS[c]} {c}</span>
+                        <span className="ms-2 text-[10px] text-slate-400">{CURRENCY_NAMES_HE[c]}</span>
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -788,11 +791,14 @@ export default function UnifiedExpenseDialog({
                       onValueChange={(v) => recurringRate.selectCurrency(v, currencyCode, t.currency_rate_error)}
                     >
                       <SelectTrigger className="w-20 text-xs">
-                        <SelectValue />
+                        <SelectValue>{recurringRate.selectedCurrency}</SelectValue>
                       </SelectTrigger>
                       <SelectContent>
                         {SUPPORTED_CURRENCIES.map(c => (
-                          <SelectItem key={c} value={c}>{c}</SelectItem>
+                          <SelectItem key={c} value={c}>
+                            <span>{CURRENCY_SYMBOLS[c]} {c}</span>
+                            <span className="ms-2 text-[10px] text-slate-400">{CURRENCY_NAMES_HE[c]}</span>
+                          </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -969,11 +975,14 @@ export default function UnifiedExpenseDialog({
                       onValueChange={(v) => sharedRate.selectCurrency(v, currencyCode, t.currency_rate_error)}
                     >
                       <SelectTrigger className="w-20 text-xs">
-                        <SelectValue />
+                        <SelectValue>{sharedRate.selectedCurrency}</SelectValue>
                       </SelectTrigger>
                       <SelectContent>
                         {SUPPORTED_CURRENCIES.map(c => (
-                          <SelectItem key={c} value={c}>{c}</SelectItem>
+                          <SelectItem key={c} value={c}>
+                            <span>{CURRENCY_SYMBOLS[c]} {c}</span>
+                            <span className="ms-2 text-[10px] text-slate-400">{CURRENCY_NAMES_HE[c]}</span>
+                          </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>

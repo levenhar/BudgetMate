@@ -12,6 +12,12 @@ export const CURRENCY_SYMBOLS = {
   UYU: '$U',
 };
 
+export const CURRENCY_NAMES_HE = {
+  ILS: 'שקל', USD: 'דולר אמריקאי', EUR: 'יורו',
+  ARS: 'פזו ארגנטינאי', BOB: 'בוליביאנו', BRL: 'ריאל ברזילאי', CLP: "פזו צ'יליאני",
+  COP: 'פזו קולומביאני', PEN: 'סול פרואני', PYG: 'גוארני פרגוואי', UYU: 'פזו אורוגוואי',
+};
+
 export const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_SYMBOLS);
 
 // Weak currencies (e.g. CLP to ILS) have tiny rates, so keep 4 significant digits.
