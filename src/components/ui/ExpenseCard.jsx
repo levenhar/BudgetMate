@@ -4,7 +4,7 @@ import { he } from 'date-fns/locale';
 import { Pencil, Trash2, CreditCard, Banknote, Building2, ArrowRightLeft, Users, Clock, Send, ChevronDown, ChevronRight, Tag, CalendarDays, FileText, Wallet, CheckCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useLanguage } from '@/components/i18n/LanguageContext';
-import { useCurrency, CURRENCY_SYMBOLS } from '@/lib/CurrencyContext';
+import { useCurrency, CURRENCY_SYMBOLS, formatRate } from '@/lib/CurrencyContext';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -188,7 +188,7 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
                 <span className="font-medium text-slate-700">
                   {`${CURRENCY_SYMBOLS[expense.original_currency] || ''}${expense.original_amount?.toFixed(2) ?? ''} ${expense.original_currency}`}
                   {expense.exchange_rate && (
-                    <span className="text-slate-400 ml-1">· {t.exchange_rate_label || 'rate:'} {expense.exchange_rate.toFixed(4)}</span>
+                    <span className="text-slate-400 ml-1">· {t.exchange_rate_label || 'rate:'} {formatRate(expense.exchange_rate)}</span>
                   )}
                 </span>
               </div>

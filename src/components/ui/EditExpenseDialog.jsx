@@ -10,9 +10,8 @@ import { format, parseISO } from "date-fns";
 import { CalendarIcon, Loader2 } from "lucide-react";
 import { useLanguage } from '@/components/i18n/LanguageContext';
 import { fetchExchangeRate } from '@/api/exchangeRate';
-import { useCurrency } from '@/lib/CurrencyContext';
+import { useCurrency, SUPPORTED_CURRENCIES, formatRate } from '@/lib/CurrencyContext';
 
-const SUPPORTED_CURRENCIES = ['ILS', 'USD', 'EUR'];
 
 export default function EditExpenseDialog({
   expense,
@@ -178,9 +177,9 @@ export default function EditExpenseDialog({
               <p className="text-xs text-slate-500">
                 {(t.currency_rate_info_edit || '')
                   .replace('{from}', selectedCurrency)
-                  .replace('{rate}', exchangeRate.toFixed(4))
+                  .replace('{rate}', formatRate(exchangeRate))
                   .replace('{toSymbol}', currencySymbol)
-                  .replace('{storedRate}', expense?.exchange_rate?.toFixed(4) ?? '—')}
+                  .replace('{storedRate}', expense?.exchange_rate ? formatRate(expense.exchange_rate) : '—')}
               </p>
             )}
           </div>

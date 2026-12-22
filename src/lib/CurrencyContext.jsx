@@ -1,6 +1,21 @@
 import React, { createContext, useContext, useState } from 'react';
 
-export const CURRENCY_SYMBOLS = { ILS: '₪', USD: '$', EUR: '€' };
+export const CURRENCY_SYMBOLS = {
+  ILS: '₪', USD: '$', EUR: '€',
+  ARS: 'AR$',
+  BOB: 'Bs',
+  BRL: 'R$',
+  CLP: 'CL$',
+  COP: 'CO$',
+  PEN: 'S/',
+  PYG: '₲',
+  UYU: '$U',
+};
+
+export const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_SYMBOLS);
+
+// Weak currencies (e.g. CLP to ILS) have tiny rates, so keep 4 significant digits.
+export const formatRate = (rate) => (rate < 1 ? rate.toPrecision(4) : rate.toFixed(4));
 
 const CurrencyContext = createContext(null);
 

@@ -14,10 +14,9 @@ import { CalendarIcon, Plus, Loader2, Users, X, Star } from "lucide-react";
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
 import { useLanguage } from '@/components/i18n/LanguageContext';
-import { useCurrency } from '@/lib/CurrencyContext';
+import { useCurrency, SUPPORTED_CURRENCIES, formatRate } from '@/lib/CurrencyContext';
 import { fetchExchangeRate } from '@/api/exchangeRate';
 
-const SUPPORTED_CURRENCIES = ['ILS', 'USD', 'EUR'];
 
 /**
  * Manages the exchange rate state machine for a single form tab.
@@ -98,7 +97,7 @@ function CurrencyRateInfo({ rateStatus, exchangeRate, fromCurrency, toSymbol, am
   const total = amount && exchangeRate ? (parseFloat(amount) * exchangeRate).toFixed(2) : '—';
   const info = t.currency_rate_info
     .replace('{from}', fromCurrency)
-    .replace('{rate}', exchangeRate?.toFixed(4) ?? '')
+    .replace('{rate}', exchangeRate ? formatRate(exchangeRate) : '')
     .replace('{toSymbol}', toSymbol)
     .replace('{totalSymbol}', toSymbol)
     .replace('{total}', total);
