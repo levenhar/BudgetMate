@@ -50,7 +50,7 @@ function LayoutInner({ children, currentPageName }) {
     { key: 'dashboard', icon: LayoutDashboard, page: 'Dashboard' },
     { key: 'expenses', icon: Receipt, page: 'Expenses' },
     { key: 'budget', icon: Wallet, page: 'Budget' },
-    { key: 'debts', icon: Users, page: 'Debts' },
+    { key: 'statistics', icon: BarChart3, page: 'Statistics' },
   ];
 
   React.useEffect(() => {
