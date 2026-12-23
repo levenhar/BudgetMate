@@ -10,7 +10,7 @@ import CategoryManager from '@/components/ui/CategoryManager';
 import AlwaysApprovedList from '@/components/ui/AlwaysApprovedList';
 import { useLanguage } from '@/components/i18n/LanguageContext';
 import { supportedLanguages, getTranslations } from '@/components/i18n/translations';
-import { useCurrency } from '@/lib/CurrencyContext';
+import { useCurrency, SUPPORTED_CURRENCIES } from '@/lib/CurrencyContext';
 
 const getDefaultCategories = (t) => [
   { name: t.category_supermarket, color: '#22c55e', icon: 'ShoppingCart' },
@@ -50,7 +50,7 @@ export default function Settings() {
   const queryClient = useQueryClient();
   const [isLoading, setIsLoading] = useState(false);
   const { lang, setLang, t } = useLanguage();
-  const { currencyCode, setCurrencyCode } = useCurrency();
+  const { currencyCode, setCurrencyCode, entryPreference, setEntryPreference } = useCurrency();
 
   // Fetch user
   const { data: user } = useQuery({
@@ -352,6 +352,20 @@ export default function Settings() {
                   <SelectItem value="PEN">{t.currency_pen}</SelectItem>
                   <SelectItem value="PYG">{t.currency_pyg}</SelectItem>
                   <SelectItem value="UYU">{t.currency_uyu}</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <p className="text-sm text-slate-500 mt-5 mb-3">{t.entry_currency_description}</p>
+              <Select value={entryPreference} onValueChange={setEntryPreference}>
+                <SelectTrigger className="w-64">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="max-h-60" showScrollbar>
+                  <SelectItem value="same">{t.entry_currency_same}</SelectItem>
+                  <SelectItem value="auto">{t.entry_currency_auto}</SelectItem>
+                  {SUPPORTED_CURRENCIES.map((c) => (
+                    <SelectItem key={c} value={c}>{t[`currency_${c.toLowerCase()}`]}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </CardContent>
