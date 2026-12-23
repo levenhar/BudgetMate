@@ -119,7 +119,7 @@ export default function UnifiedExpenseDialog({
   user,
 }) {
   const { t, dir } = useLanguage();
-  const { currencySymbol, currencyCode } = useCurrency();
+  const { currencySymbol, currencyCode, entryCurrency } = useCurrency();
   const [activeTab, setActiveTab] = useState(defaultTab);
 
   useEffect(() => {
@@ -235,6 +235,14 @@ export default function UnifiedExpenseDialog({
   const expenseRate  = useCurrencyRate(currencyCode);
   const recurringRate = useCurrencyRate(currencyCode);
   const sharedRate   = useCurrencyRate(currencyCode);
+
+  // Every time the dialog opens, start from the user's default entry currency.
+  React.useEffect(() => {
+    if (!open) return;
+    [expenseRate, recurringRate, sharedRate].forEach((rate) =>
+      rate.selectCurrency(entryCurrency, currencyCode)
+    );
+  }, [open, entryCurrency, currencyCode]);
 
   const resetExpenseForm = () => {
     setExpenseForm({
