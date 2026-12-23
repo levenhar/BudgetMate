@@ -339,7 +339,7 @@ export default function Settings() {
                 <SelectTrigger className="w-48">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-60" showScrollbar>
                   <SelectItem value="ILS">{t.currency_ils}</SelectItem>
                   <SelectItem value="USD">{t.currency_usd}</SelectItem>
                   <SelectItem value="EUR">{t.currency_eur}</SelectItem>

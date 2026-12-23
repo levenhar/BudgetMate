@@ -150,7 +150,7 @@ export default function EditExpenseDialog({
                 <SelectTrigger className="w-20 text-xs">
                   <SelectValue>{selectedCurrency}</SelectValue>
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-60" showScrollbar>
                   {SUPPORTED_CURRENCIES.map(c => (
                     <SelectItem key={c} value={c}>
                       <span>{c}</span>

@@ -49,7 +49,34 @@ const SelectScrollDownButton = React.forwardRef(({ className, ...props }, ref) =
 SelectScrollDownButton.displayName =
   SelectPrimitive.ScrollDownButton.displayName
 
-const SelectContent = React.forwardRef(({ className, children, position = "popper", ...props }, ref) => (
+// iOS hides native scrollbars, so draw one that is always visible.
+function SelectScrollThumb({ viewport }) {
+  const [thumb, setThumb] = React.useState(null)
+  React.useEffect(() => {
+    if (!viewport) return
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight, offsetTop } = viewport
+      if (scrollHeight <= clientHeight + 1) return setThumb(null)
+      const height = (clientHeight * clientHeight) / scrollHeight
+      const top = offsetTop + (scrollTop / (scrollHeight - clientHeight)) * (clientHeight - height)
+      setThumb({ top, height })
+    }
+    update()
+    viewport.addEventListener("scroll", update)
+    const observer = new ResizeObserver(update)
+    observer.observe(viewport)
+    return () => {
+      viewport.removeEventListener("scroll", update)
+      observer.disconnect()
+    }
+  }, [viewport])
+  if (!thumb) return null
+  return <span aria-hidden className="pointer-events-none absolute end-0.5 w-1 rounded-full bg-slate-400" style={thumb} />
+}
+
+const SelectContent = React.forwardRef(({ className, children, position = "popper", showScrollbar = false, ...props }, ref) => {
+  const [viewport, setViewport] = React.useState(null)
+  return (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       ref={ref}
@@ -63,14 +90,17 @@ const SelectContent = React.forwardRef(({ className, children, position = "poppe
       {...props}>
       <SelectScrollUpButton />
       <SelectPrimitive.Viewport
+        ref={setViewport}
         className={cn("p-1", position === "popper" &&
           "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]")}>
         {children}
       </SelectPrimitive.Viewport>
       <SelectScrollDownButton />
+      {showScrollbar && <SelectScrollThumb viewport={viewport} />}
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
-))
+  )
+})
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
 const SelectLabel = React.forwardRef(({ className, ...props }, ref) => (
