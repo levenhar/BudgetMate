@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState } from 'react';
 
 export const CURRENCY_SYMBOLS = {
   ILS: '₪', USD: '$', EUR: '€',
+  JPY: '¥',
   ARS: 'AR$',
   BOB: 'Bs',
   BRL: 'R$',
@@ -14,7 +15,7 @@ export const CURRENCY_SYMBOLS = {
 
 export const CURRENCY_NAMES_HE = {
   ILS: 'שקל', USD: 'דולר אמריקאי', EUR: 'יורו',
-  ARS: 'פזו ארגנטינאי', BOB: 'בוליביאנו', BRL: 'ריאל ברזילאי', CLP: "פזו צ'יליאני",
+  JPY: 'ין יפני', ARS: 'פזו ארגנטינאי', BOB: 'בוליביאנו', BRL: 'ריאל ברזילאי', CLP: "פזו צ'יליאני",
   COP: 'פזו קולומביאני', PEN: 'סול פרואני', PYG: 'גוארני פרגוואי', UYU: 'פזו אורוגוואי',
 };
 

@@ -343,6 +343,7 @@ export default function Settings() {
                   <SelectItem value="ILS">{t.currency_ils}</SelectItem>
                   <SelectItem value="USD">{t.currency_usd}</SelectItem>
                   <SelectItem value="EUR">{t.currency_eur}</SelectItem>
+                  <SelectItem value="JPY">{t.currency_jpy}</SelectItem>
                   <SelectItem value="ARS">{t.currency_ars}</SelectItem>
                   <SelectItem value="BOB">{t.currency_bob}</SelectItem>
                   <SelectItem value="BRL">{t.currency_brl}</SelectItem>
