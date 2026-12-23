@@ -4,7 +4,7 @@ import { he } from 'date-fns/locale';
 import { Pencil, Trash2, CreditCard, Banknote, Building2, ArrowRightLeft, Users, Clock, Send, ChevronDown, ChevronRight, Tag, CalendarDays, FileText, Wallet, CheckCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useLanguage } from '@/components/i18n/LanguageContext';
-import { useCurrency, CURRENCY_SYMBOLS } from '@/lib/CurrencyContext';
+import { useCurrency, CURRENCY_NAMES_HE, formatRate } from '@/lib/CurrencyContext';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -87,14 +87,6 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
             <span className="font-semibold text-slate-900 whitespace-nowrap">
               {currencySymbol}{expense.amount.toFixed(2)}
             </span>
-            {expense.original_currency && (
-              <>
-                <span className="text-slate-300">·</span>
-                <span className="text-slate-400 text-xs whitespace-nowrap">
-                  {`${CURRENCY_SYMBOLS[expense.original_currency] || ''}${expense.original_amount?.toFixed(2) ?? ''} ${expense.original_currency}`}
-                </span>
-              </>
-            )}
             {expense.is_shared && (
               <>
                 <span className="text-slate-300">|</span>
@@ -186,9 +178,10 @@ export default function ExpenseCard({ expense, categoryColor, onEdit, onDelete, 
                 <ArrowRightLeft className="h-3.5 w-3.5 text-slate-400 flex-shrink-0" />
                 <span className="text-slate-500">{t.original_amount_label || 'Original'}:</span>
                 <span className="font-medium text-slate-700">
-                  {`${CURRENCY_SYMBOLS[expense.original_currency] || ''}${expense.original_amount?.toFixed(2) ?? ''} ${expense.original_currency}`}
+                  {`${expense.original_amount?.toFixed(2) ?? ''} ${expense.original_currency}`}
+                  <span className="ms-1 text-[10px]">{CURRENCY_NAMES_HE[expense.original_currency]}</span>
                   {expense.exchange_rate && (
-                    <span className="text-slate-400 ml-1">· {t.exchange_rate_label || 'rate:'} {expense.exchange_rate.toFixed(4)}</span>
+                    <span className="text-slate-400 ml-1">· {t.exchange_rate_label || 'rate:'} {formatRate(expense.exchange_rate)}</span>
                   )}
                 </span>
               </div>

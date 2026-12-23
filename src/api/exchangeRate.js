@@ -10,7 +10,7 @@
 export async function fetchExchangeRate(fromCurrency, toCurrency) {
   if (fromCurrency === toCurrency) return 1;
 
-  const url = `https://api.frankfurter.app/latest?from=${fromCurrency}&to=${toCurrency}`;
+  const url = `https://api.frankfurter.dev/v2/rate/${fromCurrency}/${toCurrency}`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -18,7 +18,7 @@ export async function fetchExchangeRate(fromCurrency, toCurrency) {
   }
 
   const data = await res.json();
-  const rate = data?.rates?.[toCurrency];
+  const rate = data?.rate;
 
   if (typeof rate !== 'number' || rate <= 0) {
     throw new Error(`Invalid exchange rate received for ${fromCurrency}→${toCurrency}`);

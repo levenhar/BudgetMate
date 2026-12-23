@@ -339,10 +339,19 @@ export default function Settings() {
                 <SelectTrigger className="w-48">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-60" showScrollbar>
                   <SelectItem value="ILS">{t.currency_ils}</SelectItem>
                   <SelectItem value="USD">{t.currency_usd}</SelectItem>
                   <SelectItem value="EUR">{t.currency_eur}</SelectItem>
+                  <SelectItem value="JPY">{t.currency_jpy}</SelectItem>
+                  <SelectItem value="ARS">{t.currency_ars}</SelectItem>
+                  <SelectItem value="BOB">{t.currency_bob}</SelectItem>
+                  <SelectItem value="BRL">{t.currency_brl}</SelectItem>
+                  <SelectItem value="CLP">{t.currency_clp}</SelectItem>
+                  <SelectItem value="COP">{t.currency_cop}</SelectItem>
+                  <SelectItem value="PEN">{t.currency_pen}</SelectItem>
+                  <SelectItem value="PYG">{t.currency_pyg}</SelectItem>
+                  <SelectItem value="UYU">{t.currency_uyu}</SelectItem>
                 </SelectContent>
               </Select>
             </CardContent>
